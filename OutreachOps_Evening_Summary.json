@@ -1,0 +1,129 @@
+{
+  "name": "OutreachOps - Evening Sales Summary",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f14b91d9-b8b1-469e-8747-c9d16ea1d327",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "OutreachOps - Master"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Activity Log"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0e9b987f-da4b-4aa7-9f48-3c3294d81989",
+      "name": "Get Daily Activities",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst records = $input.all();\n\nconst timezone = \"Africa/Lagos\";\n\n// Get the calendar date in Lagos\nfunction lagosDate(value) {\n  const date = new Date(value);\n\n  if (Number.isNaN(date.getTime())) return null;\n\n  const parts = new Intl.DateTimeFormat(\"en-GB\", {\n    timeZone: timezone,\n    year: \"numeric\",\n    month: \"2-digit\",\n    day: \"2-digit\"\n  }).formatToParts(date);\n\n  const get = (type) =>\n    parts.find((part) => part.type === type)?.value;\n\n  return `${get(\"year\")}-${get(\"month\")}-${get(\"day\")}`;\n}\n\nconst today = lagosDate(new Date());\n\nconst summary = {\n  \"Rep A\": { touches: 0, replies: 0, meetings: 0, missing: 0 },\n  \"Rep B\": { touches: 0, replies: 0, meetings: 0, missing: 0 }\n};\n\nlet totalToday = 0;\n\nfor (const item of records) {\n  const fields = item.json.fields || {};\n\n  if (lagosDate(fields[\"Activity Date\"]) !== today) {\n    continue;\n  }\n\n  const rep = fields[\"Rep\"];\n  if (!summary[rep]) continue;\n\n  totalToday++;\n\n  const type = String(fields[\"Activity Type\"] || \"\")\n    .trim()\n    .toLowerCase();\n\n  if (type === \"touch\") {\n    summary[rep].touches++;\n  } else if (type === \"reply\") {\n    summary[rep].replies++;\n  } else if (\n    type === \"meeting booked\" ||\n    type === \"meeting\"\n  ) {\n    summary[rep].meetings++;\n  } else {\n    summary[rep].missing++;\n  }\n}\n\nconst a = summary[\"Rep A\"];\nconst b = summary[\"Rep B\"];\n\nconst totals = {\n  touches: a.touches + b.touches,\n  replies: a.replies + b.replies,\n  meetings: a.meetings + b.meetings,\n  missing: a.missing + b.missing\n};\n\nconst message = `📊 *OutreachOps | Evening Sales Summary*\n📅 ${today}\n\n*Rep A*\n• Touches: ${a.touches}\n• Replies: ${a.replies}\n• Meetings Booked: ${a.meetings}\n\n*Rep B*\n• Touches: ${b.touches}\n• Replies: ${b.replies}\n• Meetings Booked: ${b.meetings}\n\n*TEAM TOTAL*\n• Touches: ${totals.touches}\n• Replies: ${totals.replies}\n• Meetings Booked: ${totals.meetings}\n\n📋 Activities recorded today: ${totalToday}\n⚠️ Activities missing a valid type: ${totals.missing}\n\n${totals.missing > 0\n  ? \"⚠️ Some activities need classification before totals are complete.\"\n  : \"✅ All today's activities are classified.\"}`;\n\nreturn [{\n  json: {\n    date: today,\n    summary,\n    totals,\n    totalToday,\n    message\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "56fd8730-3d11-4d9a-a398-8fea3a1aca46",
+      "name": "Calculate Daily Summary"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "outreachops-management"
+        },
+        "text": "={{ $json.message }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        672,
+        0
+      ],
+      "id": "d93fcb46-8c9c-4b4f-b5ae-21e4d04d3592",
+      "name": "Send a message"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Daily Activities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Daily Activities": {
+      "main": [
+        [
+          {
+            "node": "Calculate Daily Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Daily Summary": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}

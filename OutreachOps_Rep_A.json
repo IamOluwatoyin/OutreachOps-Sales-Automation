@@ -1,0 +1,1171 @@
+{
+  "name": "OutreachOps - Rep A",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "authentication": "airtableTokenApi",
+        "baseId": {
+          "__rl": true,
+          "value": "",
+          "mode": "id"
+        },
+        "tableId": {
+          "__rl": true,
+          "value": "",
+          "mode": "id"
+        },
+        "triggerField": "Submitted At",
+        "additionalFields": {
+          "fields": "=Contact Name,Company Name,Company Website,Channel,Activity Type,Status,Submission ID,Created At,Submitted,Submitted At",
+          "viewId": ""
+        }
+      },
+      "type": "n8n-nodes-base.airtableTrigger",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "a6fbdcd2-550e-4d25-b507-9661609ab2bc",
+      "name": "Rep A - New Activity"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "OutreachOps - Master"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Activity Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Duplicate Flag": "={{ !!$('Check Existing Company').itemMatching($itemIndex).json.id && $('Check Existing Company').itemMatching($itemIndex).json.fields?.[\"Assigned Rep\"] !== \"Rep A\" }}",
+            "Contact Name": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.contactName }}",
+            "Company Name": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.companyName }}",
+            "Company Website": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.companyWebsite }}",
+            "Rep": "Rep A",
+            "Activity ID": "={{ \"RepA-\" + $('Prepare Submission Data').itemMatching($itemIndex).json.sourceRecordId }}",
+            "Activity Date": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.submittedAt }}",
+            "Channel": "={{ ({ email: \"Email\", linkedin: \"LinkedIn\" })[String($('Prepare Submission Data').itemMatching($itemIndex).json.channel ?? \"\").trim().toLowerCase()] ?? \"\" }}",
+            "Source Record ID": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.sourceRecordId }}",
+            "Company Key": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.companyKey }}",
+            "Activity Type": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.activityType }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Activity ID",
+              "displayName": "Activity ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Contact Name",
+              "displayName": "Contact Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Key",
+              "displayName": "Company Key",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Website",
+              "displayName": "Company Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rep",
+              "displayName": "Rep",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Rep A",
+                  "value": "Rep A"
+                },
+                {
+                  "name": "Rep B",
+                  "value": "Rep B"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Channel",
+              "displayName": "Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Email",
+                  "value": "Email"
+                },
+                {
+                  "name": "LinkedIn",
+                  "value": "LinkedIn"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Activity Date",
+              "displayName": "Activity Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Source Record ID",
+              "displayName": "Source Record ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Duplicate Flag",
+              "displayName": "Duplicate Flag",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Synced At",
+              "displayName": "Synced At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Activity Type",
+              "displayName": "Activity Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Touch",
+                  "value": "Touch"
+                },
+                {
+                  "name": "Reply",
+                  "value": "Reply"
+                },
+                {
+                  "name": "Meeting Booked",
+                  "value": "Meeting Booked"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        0
+      ],
+      "id": "479d7418-f7d7-4517-a441-a546c783f85d",
+      "name": "Rep A - Save to Master"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "588ffc7e-515c-4f85-895e-bd63e786fd73",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        832,
+        -16
+      ],
+      "id": "ace27b9f-b9c9-4e19-be88-ee02764bf44f",
+      "name": "Submission Already Exists"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "OutreachOps - Master"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Activity Log"
+        },
+        "filterByFormula": "={{ `{Source Record ID} = \"${$json.sourceRecordId}\"` }}",
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "70715987-9970-419c-95f9-3f25fd70ca73",
+      "name": "Checking Existing Submission",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "OutreachOps - Master"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Prospects"
+        },
+        "filterByFormula": "={{ `{Company Key} = \"${$('Prepare Submission Data').first().json.companyKey}\"` }}",
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1056,
+        -16
+      ],
+      "id": "52b9816e-6abb-4aa2-9e29-ecf46af6b3e4",
+      "name": "Check Existing Company",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "203b827a-2ff0-4193-abdf-bac98a4c8259",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1280,
+        -16
+      ],
+      "id": "0cf8f147-ade3-4faa-9729-8f64e129e2f4",
+      "name": "Company Already Exists"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "OutreachOps - Master"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Prospects"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Duplicate Flag": false,
+            "Company Name": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.companyName }}",
+            "Company Website": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.companyWebsite }}",
+            "Assigned Rep": "Rep A",
+            "Contact Name": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.contactName }}",
+            "Channel": "={{ ({ email: \"Email\", linkedin: \"LinkedIn\" })[String($('Prepare Submission Data').itemMatching($itemIndex).json.channel ?? \"\").trim().toLowerCase()] ?? \"\" }}",
+            "Status": "={{ $('Prepare Submission Data').itemMatching($itemIndex).json.status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Website",
+              "displayName": "Company Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Contact Name",
+              "displayName": "Contact Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assigned Rep",
+              "displayName": "Assigned Rep",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Rep A",
+                  "value": "Rep A"
+                },
+                {
+                  "name": "Rep B",
+                  "value": "Rep B"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Channel",
+              "displayName": "Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Email",
+                  "value": "Email"
+                },
+                {
+                  "name": "LinkedIn",
+                  "value": "LinkedIn"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Not Contacted",
+                  "value": "Not Contacted"
+                },
+                {
+                  "name": "Contacted",
+                  "value": "Contacted"
+                },
+                {
+                  "name": "Replied",
+                  "value": "Replied"
+                },
+                {
+                  "name": "Meeting Booked",
+                  "value": "Meeting Booked"
+                },
+                {
+                  "name": "Closed",
+                  "value": "Closed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Duplicate Flag",
+              "displayName": "Duplicate Flag",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Company Key",
+              "displayName": "Company Key",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        128
+      ],
+      "id": "b5f1f5b5-9d83-4f54-999c-f4e077f40eb0",
+      "name": "Create New Prospect"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d5459f57-5a38-46be-abbf-acb6b0134d09",
+              "leftValue": "={{ $json.fields[\"Assigned Rep\"] }}",
+              "rightValue": "Rep A",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1504,
+        -144
+      ],
+      "id": "b14e9cdf-793b-4e92-a131-f380b5b8ff37",
+      "name": "Different Rep?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f6372178-6311-4ee0-89f8-98bcbf02b058",
+              "name": "sourceRecordId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "712dfba1-6ea6-4a12-8ec6-3c4a31395a24",
+              "name": "=contactName",
+              "value": "={{ $json.fields[\"Contact Name\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "77cdbd14-ba60-40ed-8b6a-a4bb12df2a8e",
+              "name": "=companyName",
+              "value": "={{ $json.fields[\"Company Name\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "8fdd5abf-b2bf-4776-85f0-feb1bccb4f82",
+              "name": "companyWebsite",
+              "value": "={{ $json.fields[\"Company Website\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "c03b875d-7bfd-4c1e-9f59-e76f45822908",
+              "name": "channel",
+              "value": "={{ $json.fields[\"Channel\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "d4cd1ba3-5ced-4d47-9504-cf7fe6d61d66",
+              "name": "activityType",
+              "value": "={{ $json.fields[\"Activity Type\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "ec2b3db7-5741-4d49-81de-fdd89131b617",
+              "name": "status",
+              "value": "={{ $json.fields[\"Status\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "aef68aff-ac15-4cf3-b2a1-8654365f4d0d",
+              "name": "submittedAt",
+              "value": "={{ $json.fields[\"Submitted At\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "29b8540c-d2fe-460f-bdec-732ecff39472",
+              "name": "rep",
+              "value": "Rep A",
+              "type": "string"
+            },
+            {
+              "id": "7a2a9b68-3e72-4b6f-9b19-6214d97b0f24",
+              "name": "companyKey",
+              "value": "={{ String($json.fields[\"Company Name\"] ?? \"\").trim().toLowerCase().replace(/\\s+/g, \" \") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        144,
+        0
+      ],
+      "id": "1f96f80c-b422-4c67-a5b0-ab717e8a25bb",
+      "name": "Prepare Submission Data"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        368,
+        0
+      ],
+      "id": "edd685d3-b294-4cb4-bf3d-8f51bb2e14ee",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ec064885-5825-419c-bc22-baf028c9152c",
+              "leftValue": "={{ $json.fields?.[\"Duplicate Flag\"] === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2032,
+        0
+      ],
+      "id": "f0c566f3-21b3-4b7c-96a3-cdc296f51996",
+      "name": "Should Notify Rep A"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "OutreachOps - Rep A"
+        },
+        "table": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "Outreach Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Submission ID": "={{ $('Prepare Submission Data').item.json.sourceRecordId }}",
+            "Duplicate Alert": "Already Assigned"
+          },
+          "matchingColumns": [
+            "Submission ID"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Contact Name",
+              "displayName": "Contact Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Company Website",
+              "displayName": "Company Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Channel",
+              "displayName": "Channel",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Email",
+                  "value": "Email"
+                },
+                {
+                  "name": "LinkedIn",
+                  "value": "LinkedIn"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Activity Type",
+              "displayName": "Activity Type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Touch",
+                  "value": "Touch"
+                },
+                {
+                  "name": "Reply",
+                  "value": "Reply"
+                },
+                {
+                  "name": "Meeting Booked",
+                  "value": "Meeting Booked"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Contacted",
+                  "value": "Contacted"
+                },
+                {
+                  "name": "Replied",
+                  "value": "Replied"
+                },
+                {
+                  "name": "Meeting Booked",
+                  "value": "Meeting Booked"
+                },
+                {
+                  "name": "Follow-up Needed",
+                  "value": "Follow-up Needed"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Activity Date",
+              "displayName": "Activity Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Duplicate Warning",
+              "displayName": "Duplicate Warning",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Submitted",
+              "displayName": "Submitted",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Duplicate Alert",
+              "displayName": "Duplicate Alert",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Already Assigned",
+                  "value": "Already Assigned"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Submission ID",
+              "displayName": "Submission ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2368,
+        -64
+      ],
+      "id": "b96b702c-45fd-420c-9106-5819d891cfd7",
+      "name": "Rep A - Update Duplicate Alert"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "outreachops-rep-a"
+        },
+        "text": "=🚨 OutreachOps | Company Already Assigned\n\nCompany: {{ $('Prepare Submission Data').item.json.companyName }}\n\nThis company is currently assigned to another sales representative.\n\nYour submission has been recorded, but please hold off on further outreach until management reviews the assignment.\n\nIf you believe this opportunity should be reassigned, contact your sales manager.\n\n— OutreachOps Bot",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2592,
+        -64
+      ],
+      "id": "389c5e28-eea8-4640-ba97-ef8c2857ac05",
+      "name": "Rep A - Slack Duplicate Alert",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Rep A - New Activity": {
+      "main": [
+        [
+          {
+            "node": "Prepare Submission Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rep A - Save to Master": {
+      "main": [
+        [
+          {
+            "node": "Should Notify Rep A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checking Existing Submission": {
+      "main": [
+        [
+          {
+            "node": "Submission Already Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submission Already Exists": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Existing Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Company": {
+      "main": [
+        [
+          {
+            "node": "Company Already Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Already Exists": {
+      "main": [
+        [
+          {
+            "node": "Different Rep?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create New Prospect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create New Prospect": {
+      "main": [
+        [
+          {
+            "node": "Rep A - Save to Master",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Different Rep?": {
+      "main": [
+        [
+          {
+            "node": "Rep A - Save to Master",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rep A - Save to Master",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Submission Data": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Checking Existing Submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Notify Rep A": {
+      "main": [
+        [
+          {
+            "node": "Rep A - Update Duplicate Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rep A - Update Duplicate Alert": {
+      "main": [
+        [
+          {
+            "node": "Rep A - Slack Duplicate Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rep A - Slack Duplicate Alert": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
